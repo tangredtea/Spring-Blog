@@ -10,12 +10,12 @@
     <title th:text="'500页面——'+#{web_Name}"></title>
     <meta name="keywords" th:content="#{web_Keywords}">
     <meta name="description" th:content="#{web_Description}">
-    <div th:replace="/fragments/header :: common-js"></div>
+    <div th:replace="~{fragments/header :: common-js}"></div>
 </head>
 
 <body>
 <div id="workingArea">
-    <div th:replace="/fragments/header :: menu"></div>
+    <div th:replace="~{fragments/header :: menu}"></div>
     <br>
     <br>
     <div class="errorContent">
@@ -99,7 +99,7 @@
     </button>
 </div>
 
-<div th:replace="/fragments/footer :: footer-content"></div>
+<div th:replace="~{fragments/footer :: footer-content}"></div>
 <script type="text/javascript" src="/js/error.js" th:src="@{/js/error.js}"></script>
 
 </body>

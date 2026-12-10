@@ -2,9 +2,7 @@ package com.blog.service;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.util.ReflectionTestUtils;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -12,19 +10,15 @@ import static org.junit.jupiter.api.Assertions.*;
  * AI 服务单元测试
  * @author tangredtea
  */
-@SpringBootTest
-@TestPropertySource(properties = {
-    "ai.api.key=test-key",
-    "ai.model=gpt-3.5-turbo"
-})
 class AIServiceTest {
 
-    @Autowired
     private AIService aiService;
 
     @BeforeEach
     void setUp() {
-        // 测试前准备
+        aiService = new AIService();
+        ReflectionTestUtils.setField(aiService, "apiKey", "");
+        aiService.init();
     }
 
     @Test
@@ -66,8 +60,7 @@ class AIServiceTest {
         String[] tags = aiService.suggestTags(title, content);
 
         // Then
-        assertNotNull(tags);
-        // 如果 AI 未配置，应该返回空数组而不是 null
+        assertArrayEquals(new String[0], tags);
     }
 
     @Test
@@ -87,8 +80,10 @@ class AIServiceTest {
 
     @Test
     void testIsEnabled() {
-        // When & Then
-        // 由于配置了 test-key，应该返回 true
+        assertFalse(aiService.isEnabled());
+
+        ReflectionTestUtils.setField(aiService, "apiKey", "test-key");
+        aiService.init();
         assertTrue(aiService.isEnabled());
     }
 

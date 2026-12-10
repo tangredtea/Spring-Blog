@@ -10,7 +10,7 @@
     <title th:text="'标签页 | '+ #{web_Name}"></title>
     <meta name="keywords" th:content="#{web_Keywords}">
     <meta name="description" th:content="#{web_Description}">
-    <div th:replace="/fragments/header :: common-js"></div>
+    <div th:replace="~{fragments/header :: common-js}"></div>
 
 
 </head>
@@ -18,7 +18,7 @@
 <body>
 
 <div id="workingArea" >
-    <div th:replace="/fragments/header :: menu">
+    <div th:replace="~{fragments/header :: menu}">
     </div>
     <div id="fillBackground" class="" >
     </div>
@@ -147,7 +147,7 @@
     </div>
 </div>
 
-<div th:replace="/fragments/footer :: footer-content"></div>
+<div th:replace="~{fragments/footer :: footer-content}"></div>
 <script type="text/javascript" src="../static/js/tags.js" th:src="@{/js/tags.js}"></script></body>
 </html>
         

@@ -1,19 +1,26 @@
 package com.blog;
 
 import com.blog.dao.BlogDao;
+import com.blog.service.MessageService;
+import com.blog.service.RedisService;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import org.springframework.boot.test.mock.mockito.MockBean;
 
 @SpringBootTest
 class BlogApplicationTests {
 
-	@Test
-	void contextLoads() {
-	}
+    // The Docker smoke test exercises the real database and cache.
+    @MockBean
+    private BlogDao blogDao;
 
+    @MockBean
+    private MessageService messageService;
+
+    @MockBean
+    private RedisService redisService;
+
+    @Test
+    void contextLoads() {
+    }
 }

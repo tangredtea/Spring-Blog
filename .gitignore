@@ -2,6 +2,8 @@
 /.idea/
 /blog-dev.log
 /log/
+/logs/
+/.env
 
 # Node.js dependencies in static resources (security risk)
 src/main/resources/static/**/package.json

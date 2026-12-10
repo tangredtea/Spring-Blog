@@ -1,6 +1,6 @@
 # SpringBoot AI 博客系统
 
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE.txt)
 [![Stars](https://img.shields.io/github/stars/tangredtea/Spring-Blog?style=social)](https://github.com/tangredtea/Spring-Blog/stargazers)
 [![Issues](https://img.shields.io/github/issues/tangredtea/Spring-Blog)](https://github.com/tangredtea/Spring-Blog/issues)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://makeapullrequest.com)
@@ -72,7 +72,7 @@
 ## 快速开始
 
 ### 环境要求
-- JDK 8+（已在 JDK 21 上测试）
+- JDK 21
 - MySQL 5.7+（推荐 MySQL 8.0）
 - Redis 5.0+
 - Maven 3.6+
@@ -110,16 +110,23 @@ mvn spring-boot:run
 
 ### Docker Compose 部署
 
+`docker compose up` 会在容器内构建 Java 21 应用，并启动 MySQL 和 Redis。
+宿主机不需要安装 Java 或 Maven。
+
 ```bash
-# 1. 复制配置文件
 cp .env.example .env
-
-# 2. 编辑配置
-vim .env
-
-# 3. 启动所有服务
-docker-compose up -d
+# 在 .env 中设置 DB_PASSWORD。不开启 AI 功能时，AI_API_KEY 留空即可。
+docker compose up -d --build --wait
+curl -fsS http://127.0.0.1:8080/actuator/health
 ```
+
+打开[博客首页](http://127.0.0.1:8080)或[后台登录页](http://127.0.0.1:8080/admin)。
+应用、数据库和缓存均就绪时，健康检查返回 `{"status":"UP"}`。宿主机端口被占用时，
+在 `.env` 中修改 `BLOG_PORT`。MySQL 和 Redis 仅在 Compose 网络内可访问。
+
+初始化数据含演示账号，因此这套配置仅监听本机。通过公网反向代理开放之前，
+先删除或替换演示账号。升级已有 Compose 部署时，沿用原项目名和数据库密码以复用数据卷；
+只修改 `.env` 中的 `DB_PASSWORD` 不会更改已初始化数据库的密码。
 
 ---
 
@@ -226,4 +233,4 @@ wx_Webhook=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=your_key
 
 ## 开源协议
 
-[Apache License 2.0](LICENSE) - tangredtea
+[Apache License 2.0](LICENSE.txt) - tangredtea

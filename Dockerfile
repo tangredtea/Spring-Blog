@@ -1,50 +1,20 @@
-# SpringBoot AI Blog - Docker 镜像
-FROM openjdk:11-jre-slim
+# syntax=docker/dockerfile:1
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /build
+COPY pom.xml ./
+COPY src ./src
+RUN --mount=type=cache,target=/root/.m2/repository mvn -B -ntp package
 
-# 作者信息
-LABEL maintainer="tangredtea <tangredtea@gmail.com>"
-LABEL description="AI驱动的智能博客系统 - Spring Boot + MyBatis + AI集成"
-
-# 设置时区
-ENV TZ=Asia/Shanghai
-RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
-
-# 创建工作目录
+FROM eclipse-temurin:21-jre-jammy
+LABEL org.opencontainers.image.source="https://github.com/tangredtea/Spring-Blog"
+ENV TZ=Asia/Shanghai \
+    JAVA_OPTS="-Dfile.encoding=UTF-8 -Duser.timezone=Asia/Shanghai" \
+    JVM_OPTS="-Xmx512m -Xms512m" \
+    APP_OPTS=""
+RUN command -v curl
 WORKDIR /app
-
-# 将可执行的 jar 包放到容器中
-COPY target/blog-1.0.0.jar app.jar
-
-# 暴露服务端口
+COPY --from=build /build/target/blog-1.0.0.jar app.jar
 EXPOSE 8080
-
-# 创建日志目录
-RUN mkdir -p /logs
-VOLUME ["/logs"]
-
-# 环境变量配置
-ENV JAVA_OPTS="-Dfile.encoding=UTF-8 -Duser.timezone=Asia/Shanghai"
-ENV JVM_OPTS="-Xmx512m -Xms512m -Xmn256m -XX:+UseG1GC"
-ENV APP_OPTS=""
-
-# AI 配置（可选）
-ENV AI_API_KEY=""
-ENV AI_API_URL="https://api.openai.com/v1/chat/completions"
-ENV AI_MODEL="gpt-3.5-turbo"
-
-# 数据库配置（运行时通过环境变量传入）
-ENV DB_HOST="mysql"
-ENV DB_PORT="3306"
-ENV DB_NAME="blog"
-ENV DB_USERNAME="root"
-ENV DB_PASSWORD=""
-ENV REDIS_HOST="redis"
-ENV REDIS_PORT="6379"
-ENV REDIS_PASSWORD=""
-
-# 健康检查
-HEALTHCHECK --interval=30s --timeout=3s --start-period=60s --retries=3 \
-  CMD curl -f http://localhost:8080/actuator/health || exit 1
-
-# 运行程序
-ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS $JVM_OPTS $APP_OPTS -jar app.jar"]
+HEALTHCHECK --interval=15s --timeout=4s --start-period=40s --retries=5 \
+  CMD ["curl", "-fsS", "--max-time", "3", "http://127.0.0.1:8080/actuator/health"]
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS $JVM_OPTS $APP_OPTS -jar app.jar"]

@@ -8,6 +8,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
@@ -38,7 +40,8 @@ class SitemapServiceTest {
         Blog blog1 = new Blog();
         blog1.setId(1L);
         blog1.setTitle("文章1");
-        blog1.setUpdateTime(new Date());
+        blog1.setUpdateTime(Date.from(LocalDate.of(2024, 5, 3)
+            .atStartOfDay(ZoneId.systemDefault()).toInstant()));
 
         Blog blog2 = new Blog();
         blog2.setId(2L);
@@ -61,7 +64,7 @@ class SitemapServiceTest {
         assertTrue(sitemap.contains("</urlset>"));
         
         // 验证包含首页和文章链接
-        assertTrue(sitemap.contains("/blog/1"));
+        assertTrue(sitemap.contains("/blog/1</loc>\n    <lastmod>2024-05-03</lastmod>"));
         assertTrue(sitemap.contains("/blog/2"));
         assertTrue(sitemap.contains("/types"));
         assertTrue(sitemap.contains("/tags"));

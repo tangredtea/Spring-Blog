@@ -9,7 +9,7 @@
     <title th:text="'友情链接 | '+ #{web_Name}"></title>
     <meta name="keywords" th:content="#{web_Keywords}">
     <meta name="description" th:content="#{web_Description}">
-    <div th:replace="/fragments/header :: common-js"></div>
+    <div th:replace="~{fragments/header :: common-js}"></div>
     <link rel="stylesheet" href="../static/css/friend.css" th:href="@{/css/friend.css}">
     <script src="/js/bluebird.min.js"></script>
     <script src="/js/whatwg-fetch@2.0.3_fetch.js"></script>
@@ -30,7 +30,7 @@
 
 <body>
 <div id="workingArea">
-    <div th:replace="/fragments/header :: menu">
+    <div th:replace="~{fragments/header :: menu}">
     </div>
     <div class="pageHeadContainer">
         <img src="/images/background/background5.jpg" th:src="#{friend_Background}" class="ui image backgroundImg">
@@ -96,7 +96,7 @@
         <i class="ui caret up icon"></i>
     </button>
 </div>
-<div th:replace="/fragments/footer :: footer-content"></div>
+<div th:replace="~{fragments/footer :: footer-content}"></div>
 
 </body>
 </html>

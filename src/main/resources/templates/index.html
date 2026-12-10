@@ -12,7 +12,7 @@
     <meta name="description" th:content="#{web_Description}">
 
     <!--标记处-->
-    <div th:replace="/fragments/header :: common-js"></div>
+    <div th:replace="~{fragments/header :: common-js}"></div>
     <!--实现每日一言-->
     <script src="/js/bluebird.min.js"></script>
     <script src="/js/whatwg-fetch@2.0.3_fetch.js"></script>
@@ -36,7 +36,7 @@
 <body>
 
 <div id="workingArea">
-    <div th:replace="/fragments/header :: menu">
+    <div th:replace="~{fragments/header :: menu}">
     </div>
 <!--首页顶部背景-->
     <div class="headContainer">
@@ -262,7 +262,7 @@
     </div>
     </div>
 </div>
-<div th:replace="/fragments/footer :: footer-content"></div>
+<div th:replace="~{fragments/footer :: footer-content}"></div>
 
 
 </body>

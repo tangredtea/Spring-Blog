@@ -1,6 +1,6 @@
 # SpringBoot AI Blog
 
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE.txt)
 [![Stars](https://img.shields.io/github/stars/tangredtea/Spring-Blog?style=social)](https://github.com/tangredtea/Spring-Blog/stargazers)
 [![Issues](https://img.shields.io/github/issues/tangredtea/Spring-Blog)](https://github.com/tangredtea/Spring-Blog/issues)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://makeapullrequest.com)
@@ -72,7 +72,7 @@ English | [简体中文](README_CN.md)
 ## Quick Start
 
 ### Prerequisites
-- JDK 8+ (tested with JDK 21)
+- JDK 21
 - MySQL 5.7+ (recommended MySQL 8.0)
 - Redis 5.0+
 - Maven 3.6+
@@ -110,16 +110,26 @@ mvn spring-boot:run
 
 ### Docker Compose Deployment
 
+`docker compose up` builds the Java 21 application and starts it with MySQL
+and Redis. You do not need Maven or Java installed on the host.
+
 ```bash
-# 1. Copy config
 cp .env.example .env
-
-# 2. Edit config
-vim .env
-
-# 3. Start all services
-docker-compose up -d
+# Set DB_PASSWORD in .env. Leave AI_API_KEY empty unless you want AI features.
+docker compose up -d --build --wait
+curl -fsS http://127.0.0.1:8080/actuator/health
 ```
+
+Open [the blog](http://127.0.0.1:8080) or [the admin login](http://127.0.0.1:8080/admin).
+The health endpoint returns `{"status":"UP"}` when the app, database, and
+cache are ready. Set `BLOG_PORT` in `.env` if the host port is occupied.
+MySQL and Redis are only reachable within the Compose network.
+
+This setup binds to localhost because the sample data includes demo accounts.
+Remove or replace those accounts before exposing the blog through a public
+reverse proxy. For an existing Compose installation, keep the same project name
+and database password to reuse its volumes. Changing `DB_PASSWORD` in `.env`
+alone does not change the password in an initialized database.
 
 ---
 
@@ -226,4 +236,4 @@ Contributions are welcome! Feel free to open issues and pull requests.
 
 ## License
 
-[Apache License 2.0](LICENSE) - tangredtea
+[Apache License 2.0](LICENSE.txt) - tangredtea

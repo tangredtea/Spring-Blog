@@ -5,8 +5,8 @@ import com.blog.dao.BlogDao;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import javax.annotation.Resource;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
 
 /**
@@ -22,7 +22,6 @@ public class SitemapService {
     private BlogDao blogDao;
     
     private static final String SITE_URL = "https://your-domain.com";
-    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd");
     
     /**
      * 生成 XML 格式的站点地图
@@ -50,10 +49,10 @@ public class SitemapService {
         // 所有已发布的文章
         List<Blog> blogs = blogDao.getAllPublishedBlogs();
         for (Blog blog : blogs) {
-            String lastmod = blog.getUpdateTime() != null ? 
-                DATE_FORMAT.format(blog.getUpdateTime().toInstant()) :
-                DATE_FORMAT.format(LocalDateTime.now());
-            addUrl(sitemap, "/blog/" + blog.getId(), "0.9", "weekly", lastmod);
+            LocalDate lastModified = blog.getUpdateTime() != null
+                ? blog.getUpdateTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDate()
+                : LocalDate.now();
+            addUrl(sitemap, "/blog/" + blog.getId(), "0.9", "weekly", lastModified.toString());
         }
         
         sitemap.append("</urlset>");
@@ -61,7 +60,7 @@ public class SitemapService {
     }
     
     private void addUrl(StringBuilder sb, String loc, String priority, String changefreq) {
-        addUrl(sb, loc, priority, changefreq, DATE_FORMAT.format(LocalDateTime.now()));
+        addUrl(sb, loc, priority, changefreq, LocalDate.now().toString());
     }
     
     private void addUrl(StringBuilder sb, String loc, String priority, String changefreq, String lastmod) {

@@ -35,7 +35,7 @@ public class SEOUtils {
         
         // 添加标题中的关键词
         if (blog.getTitle() != null) {
-            keywords.append(blog.getTitle().replaceAll("[^\\u4e00-\\u9fa5a-zA-Z0-9]", ","));
+            keywords.append(blog.getTitle().strip().replaceAll("[^\\p{L}\\p{N}\\s]+", ","));
         }
         
         // 添加标签
